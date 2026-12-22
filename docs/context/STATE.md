@@ -1,9 +1,9 @@
 # Estado atual
 
 ## Entregue
-- Site só catálogo, gerado no build: 10 peças em 2 categorias (Organização e Decoração sazonal), todas com link da Shopee e/ou do Mercado Livre. Home com banner, hero, destaques, seções por categoria e coleções; página da peça com galeria, vídeo, cores e botões das lojas. 404 própria.
+- Site só catálogo, gerado no build: 10 peças em 4 cômodos (Banheiro, Cozinha e café, Garagem e oficina, Natal), todas com link da Shopee e/ou do Mercado Livre. Home com banner, fotos dos cômodos e as peças de cada um; página da peça com galeria, vídeo, cores, botões das lojas, peças relacionadas e barra de compra no celular. 404 própria.
 - Logo (`LogoYumiMix`), favicon (`src/app/icon.svg`) e preview de link (Open Graph) do site e de cada peça.
-- Selo "Promoção" na loja mais barata quando a peça tem preço nas duas (`src/lib/lojas.ts`).
+- Selo "Menor preço" na loja mais barata quando a peça tem preço nas duas (`src/lib/lojas.ts`).
 
 ## Pendências (prioridade)
 1. Domínio `yumimix.com.br`: apontar do Railway para o Vercel e só então apagar o projeto do Railway. O banco antigo no Neon não é mais usado; apagar só com ok do dono.

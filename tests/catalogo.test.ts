@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { categories, products } from "@/data/catalogo";
-import { getCategoryBySlug, getProductBySlug, hasPriceRange, listCategories, minPriceCents } from "@/lib/catalog";
+import { getCategoryBySlug, getProductBySlug, hasPriceRange, listCategories, minPriceCents, relatedProducts } from "@/lib/catalog";
 import { formatBRL } from "@/lib/money";
 import { lojasDaPeca } from "@/lib/lojas";
 
@@ -22,6 +22,7 @@ describe("catálogo", () => {
 
   it("toda peça aparece em uma categoria", () => {
     expect(listCategories().flatMap((c) => c.products)).toHaveLength(products.length);
+    for (const c of categories) expect(existsSync(`public${c.image}`), c.image).toBe(true);
   });
 
   it.each(products.map((p) => [p.slug, p] as const))("%s está completa", (_slug, p) => {
@@ -49,8 +50,16 @@ describe("catálogo", () => {
     }
   });
 
+  it("peças relacionadas: nunca a própria, começando pelo mesmo cômodo", () => {
+    const peca = getProductBySlug("kit-porta-copos-cafe")!;
+    const outras = relatedProducts(peca);
+    expect(outras).toHaveLength(4);
+    expect(outras.map((p) => p.slug)).not.toContain(peca.slug);
+    expect(outras[0].slug).toBe("suporte-gancho-bananas-preto");
+  });
+
   it("busca por slug", () => {
-    expect(getProductBySlug("letreiro-feliz-natal")?.category).toBe("decoracao-sazonal");
+    expect(getProductBySlug("letreiro-feliz-natal")?.category).toBe("natal");
     expect(getProductBySlug("nao-existe")).toBeUndefined();
     expect(getCategoryBySlug("nao-existe")).toBeUndefined();
   });
@@ -67,13 +76,13 @@ describe("preço", () => {
     expect(formatBRL(8990).replace(/\s/g, " ")).toBe("R$ 89,90");
   });
 
-  it("marca promoção só na loja mais barata, com as duas lojas e preços diferentes", () => {
+  it("marca menor preço só na loja mais barata, com as duas lojas e preços diferentes", () => {
     const duas = { shopeeUrl: "https://shopee.com.br/a", mercadoLivreUrl: "https://mercadolivre.com.br/b" };
-    const promo = (l: ReturnType<typeof lojasDaPeca>) => l.filter((x) => x.promocao).map((x) => x.chave);
-    expect(promo(lojasDaPeca({ ...duas, shopeePriceCents: 1862, mercadoLivrePriceCents: 2190 }))).toEqual(["shopee"]);
-    expect(promo(lojasDaPeca({ ...duas, shopeePriceCents: 2500, mercadoLivrePriceCents: 2190 }))).toEqual(["ml"]);
-    expect(promo(lojasDaPeca({ ...duas, shopeePriceCents: 2000, mercadoLivrePriceCents: 2000 }))).toEqual([]);
-    expect(promo(lojasDaPeca({ ...duas, shopeePriceCents: 1862 }))).toEqual([]);
-    expect(promo(lojasDaPeca({ shopeeUrl: duas.shopeeUrl, shopeePriceCents: 100, mercadoLivrePriceCents: 900 }))).toEqual([]);
+    const maisBarata = (l: ReturnType<typeof lojasDaPeca>) => l.filter((x) => x.menorPreco).map((x) => x.chave);
+    expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 1862, mercadoLivrePriceCents: 2190 }))).toEqual(["shopee"]);
+    expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 2500, mercadoLivrePriceCents: 2190 }))).toEqual(["ml"]);
+    expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 2000, mercadoLivrePriceCents: 2000 }))).toEqual([]);
+    expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 1862 }))).toEqual([]);
+    expect(maisBarata(lojasDaPeca({ shopeeUrl: duas.shopeeUrl, shopeePriceCents: 100, mercadoLivrePriceCents: 900 }))).toEqual([]);
   });
 });

@@ -34,11 +34,11 @@ export default function LojaLayout({ children }: LayoutProps<"/">) {
           </Link>
 
           <nav aria-label="Principal" className="mx-auto hidden items-center gap-0.5 rounded-full bg-branco p-1 shadow-cartao md:flex">
-            <Link href="/#destaques" className="pilula">
-              Destaques
+            <Link href="/#comodos" className="pilula">
+              Cômodos
             </Link>
-            <Link href="/#colecoes" className="pilula">
-              Coleções
+            <Link href="/#pecas" className="pilula">
+              Todas as peças
             </Link>
           </nav>
 
