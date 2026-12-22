@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProductBySlug } from "@/lib/catalog";
+import { getProductBySlug, listProducts } from "@/lib/catalog";
 import { FotoVarianteProvider, ProductBuy, ProductGallery } from "@/components/ProductBuy";
 import { diasUteis } from "@/components/Prazo";
 import { READY_TO_SHIP_DAYS } from "@/config";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listProducts().map((x) => ({ slug: x.slug }));
+}
 
 export async function generateMetadata(props: PageProps<"/produto/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const product = await getProductBySlug(slug);
+  const product = getProductBySlug(slug);
   if (!product) return { title: "Peça não encontrada" };
   const description = product.description.length > 160 ? `${product.description.slice(0, 157).trimEnd()}…` : product.description;
   return {
@@ -22,7 +26,7 @@ export async function generateMetadata(props: PageProps<"/produto/[slug]">): Pro
 
 export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
   const { slug } = await props.params;
-  const product = await getProductBySlug(slug);
+  const product = getProductBySlug(slug);
   if (!product) notFound();
 
   const materials = [...new Set(product.variants.map((v) => v.material))].join(", ");
@@ -55,7 +59,7 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
         <div className="painel p-2.5 lg:sticky lg:top-24 lg:self-start">
           <ProductGallery
             name={product.name}
-            images={product.images.map((i) => ({ id: i.id, url: i.url, alt: i.alt }))}
+            images={product.images}
             video={product.videoUrl}
             fotosVariantes={product.variants.flatMap((v) => (v.imageUrl ? [{ url: v.imageUrl, alt: `${product.name}, cor ${v.name}` }] : []))}
           />

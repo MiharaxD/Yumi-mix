@@ -4,10 +4,8 @@ import { CategoryNav } from "@/components/CategoryNav";
 import { LogoYumiMix } from "@/components/Logo";
 import { listCategories } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
-
-export default async function LojaLayout({ children }: LayoutProps<"/">) {
-  const categorias = await listCategories();
+export default function LojaLayout({ children }: LayoutProps<"/">) {
+  const categorias = listCategories();
 
   return (
     <>
@@ -44,7 +42,7 @@ export default async function LojaLayout({ children }: LayoutProps<"/">) {
             </Link>
           </nav>
 
-          {/* sem carrinho: equilibra o logo para o menu ficar centralizado */}
+          {/* equilibra o logo para o menu ficar centralizado */}
           <span aria-hidden className="hidden flex-1 md:block" />
         </div>
       </header>

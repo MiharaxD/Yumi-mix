@@ -5,10 +5,10 @@ primary_target: "src/app/page.tsx"
 related_targets: []
 ---
 
-# Vitrine Yumi Mix (home, categoria, produto, carrinho, checkout, pagamento, sob medida)
+# Vitrine Yumi Mix (home, categoria, produto)
 
-Escopo: loja pública, mobile-first. Persuade na home; Operate em carrinho/checkout/pagamento (mesmo mundo, com contenção). Admin herda os tokens sem redesenho.
-Público: quem compra organização e decoração para casa pelo celular. Ação: peça → variante → carrinho → pagar (simulado); sob medida por foto.
+Escopo: loja pública, mobile-first. Só catálogo: a compra acontece na Shopee ou no Mercado Livre.
+Público: quem compra organização e decoração para casa pelo celular. Ação: peça → botão da loja.
 Restrições: fotos reais de fornecedor, sem login, sem dark mode, pt-BR, BRL; não mencionar impressão 3D.
 
 ## Direction contract

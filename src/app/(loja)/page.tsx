@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { listProducts, listCategories, hasPriceRange, minPriceCents } from "@/lib/catalog";
+import { listProducts, listCategories, hasPriceRange, minPriceCents, type Product } from "@/lib/catalog";
 import { ProductTile } from "@/components/ProductTile";
 import { Destaques, type PecaResumo } from "@/components/Vitrine";
 import { IconeCaminhao, IconeRelogio, IconeSeta } from "@/components/Icones";
 import { diasUteis } from "@/components/Prazo";
 import { READY_TO_SHIP_DAYS } from "@/config";
-
-export const dynamic = "force-dynamic";
 
 // foto de ambiente do hero: banheiro arrumado, sem texto do fornecedor por cima
 const CENA_HERO = "/produtos/kit_saboneteira_de_parede_2_ganchos_adesivo_sem_fu/main_images/2.jpg";
@@ -18,18 +16,7 @@ const BANNER_TOPO = "/banners/natal-organizada.webp";
 const botaoClaro =
   "inline-flex items-center justify-center gap-2 rounded-full bg-branco px-6 py-3.5 text-[0.9375rem] font-semibold text-tinta shadow-[0_8px_24px_-10px_rgb(0_0_0/0.5)] transition-colors hover:bg-dourado-claro";
 
-function paraPeca(p: {
-  slug: string;
-  name: string;
-  images: { url: string; alt: string }[];
-  variants: { priceCents: number; colorHex: string }[];
-  readyToShip: boolean;
-  productionDays: number;
-  shopeeUrl: string | null;
-  mercadoLivreUrl: string | null;
-  shopeePriceCents: number | null;
-  mercadoLivrePriceCents: number | null;
-}): PecaResumo {
+function paraPeca(p: Product): PecaResumo {
   return {
     slug: p.slug,
     name: p.name,
@@ -46,12 +33,10 @@ function paraPeca(p: {
   };
 }
 
-export default async function HomePage() {
-  const [products, categorias] = await Promise.all([listProducts(), listCategories()]);
+export default function HomePage() {
+  const pecas: PecaResumo[] = listProducts().map(paraPeca);
 
-  const pecas: PecaResumo[] = products.map(paraPeca);
-
-  const colecoes = categorias.filter((c) => c.products.length > 0);
+  const colecoes = listCategories().filter((c) => c.products.length > 0);
 
   const garantias = [
     { icone: IconeRelogio, titulo: "Pronta entrega", texto: `Sai em até ${diasUteis(READY_TO_SHIP_DAYS)} depois do pagamento.` },
@@ -114,14 +99,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-1.5 text-sm text-tinta-suave">Uma seleção para começar.</p>
             </div>
-            {pecas.length > 0 ? (
-              <Destaques pecas={pecas} />
-            ) : (
-              <p className="mx-5 mb-6 rounded-2xl bg-papel p-5 text-tinta-suave sm:mx-7">
-                Nenhuma peça cadastrada ainda. Rode <code className="font-semibold">npm run db:seed</code> para carregar o
-                catálogo de teste.
-              </p>
-            )}
+            <Destaques pecas={pecas} />
           </div>
         </div>
 
@@ -149,7 +127,7 @@ export default async function HomePage() {
 
           <div className="flex flex-col gap-14 sm:gap-20">
             {colecoes.map((categoria) => (
-              <div key={categoria.id}>
+              <div key={categoria.slug}>
                 <div className="mb-5 flex items-center justify-between gap-4 sm:mb-7">
                   <h3 className="titulo text-[1.5rem] leading-tight sm:text-[1.875rem]">{categoria.name}</h3>
                   <Link href={`/categoria/${categoria.slug}`} className="botao-contorno shrink-0 px-4 py-2 text-sm">
@@ -178,7 +156,7 @@ export default async function HomePage() {
             {colecoes.map((categoria) => {
               const imagem = categoria.products[0]?.images[1] ?? categoria.products[0]?.images[0];
               return (
-                <li key={categoria.id}>
+                <li key={categoria.slug}>
                   <Link
                     href={`/categoria/${categoria.slug}`}
                     className="cartao group relative isolate block aspect-[4/3] overflow-hidden bg-tinta text-branco sm:aspect-[5/4]"

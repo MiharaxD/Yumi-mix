@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getProductBySlug } from "@/lib/catalog";
+import { getProductBySlug, listProducts } from "@/lib/catalog";
 import { formatBRL } from "@/lib/money";
 import { OG_CORES as C, OG_SIZE, comoJpeg, publicDataUri } from "@/lib/og";
 
@@ -7,10 +7,17 @@ export const alt = "Peça da loja Yumi Mix";
 export const size = OG_SIZE;
 export const contentType = "image/jpeg";
 
+// gerado no build: em produção (Vercel) a pasta public/ não é legível pelo servidor
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listProducts().map((p) => ({ slug: p.slug }));
+}
+
 // preview do link de uma peça: foto + nome + preço
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = getProductBySlug(slug);
   const logo = await publicDataUri("/brand/yumi-mix-horizontal-dourado.svg");
   const fotoUrl = product?.images[0]?.url;
   const foto = fotoUrl?.startsWith("/") ? await publicDataUri(fotoUrl).catch(() => null) : null;

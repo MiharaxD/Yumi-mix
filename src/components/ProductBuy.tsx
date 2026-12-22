@@ -10,7 +10,7 @@ import { lojasDaPeca, type LojasInput } from "@/lib/lojas";
 import { SeloPrazo } from "@/components/Prazo";
 
 type Variant = { id: string; name: string; material: string; colorHex: string; priceCents: number; imageUrl?: string | null };
-type Img = { id: string; url: string; alt: string };
+type Img = { url: string; alt: string };
 
 // foto da variação escolhida (clique) ou sob o mouse, mostrada por cima da galeria
 type FotoVariante = { url: string; alt: string } | null;
@@ -121,7 +121,7 @@ export function ProductGallery({
         >
           {images.map((img, i) => (
             <button
-              key={img.id}
+              key={img.url}
               type="button"
               onClick={() => escolher(i)}
               aria-label={`Ver foto ${i + 1}: ${img.alt}`}

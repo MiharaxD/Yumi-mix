@@ -42,12 +42,3 @@ next-env.d.ts
 
 # env: só o exemplo vai para o git
 !.env.example
-
-# banco local e uploads
-/prisma/*.db
-/prisma/*.db-journal
-/uploads/*
-!/uploads/.gitkeep
-
-.vercel
-.env*

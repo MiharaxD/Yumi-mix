@@ -315,28 +315,6 @@ a {
     cursor: not-allowed;
   }
 
-  /* Linha de lista que se destaca quando ativa (admin). */
-  .linha-lista {
-    transition:
-      background-color 250ms var(--ease-galeria),
-      color 250ms var(--ease-galeria);
-  }
-  .linha-lista[data-ativa="true"] {
-    background: var(--color-tinta);
-    color: var(--color-branco);
-  }
-  .linha-lista .seta {
-    opacity: 0;
-    transform: translateX(-8px);
-    transition:
-      opacity 250ms,
-      transform 300ms var(--ease-galeria);
-  }
-  .linha-lista[data-ativa="true"] .seta {
-    opacity: 1;
-    transform: none;
-  }
-
   /* Trilho rolável (sem barra visível; navegação pelas setas). */
   .trilho {
     scroll-snap-type: x mandatory;
@@ -348,12 +326,6 @@ a {
   }
   .trilho > * {
     scroll-snap-align: start;
-  }
-
-  /* Check que se desenha (confirmação de "adicionado"). */
-  .check-desenha path {
-    stroke-dasharray: 24;
-    stroke-dashoffset: 0;
   }
 }
 
@@ -367,25 +339,6 @@ a {
     from {
       opacity: 0;
       transform: translateY(16px);
-    }
-  }
-
-  .check-desenha path {
-    animation: desenhar 500ms var(--ease-galeria) 120ms both;
-  }
-  @keyframes desenhar {
-    from {
-      stroke-dashoffset: 24;
-    }
-  }
-
-  /* Contador da sacola pulsa quando muda. */
-  .pulsar {
-    animation: pulsar 600ms var(--ease-galeria);
-  }
-  @keyframes pulsar {
-    30% {
-      transform: scale(1.35);
     }
   }
 
