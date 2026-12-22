@@ -118,11 +118,11 @@ components:
 
 **Creative North Star: "A Loja Clara"** (régua de capricho: Apple Store e Allbirds).
 
-Uma loja de casa clara e confiável: fotos grandes em cartões brancos bem arredondados que flutuam sobre um chão névoa, muito respiro e sombra macia no lugar de linhas. Grafite no texto e na ação principal; o dourado da marca aparece só no logo e em pequenos detalhes. A vitrine persuade (hero de ambiente, destaques, coleções).
+Uma loja de casa clara e confiável: fotos grandes em cartões brancos bem arredondados que flutuam sobre um chão névoa, muito respiro e sombra macia no lugar de linhas. Grafite no texto e na ação principal; o dourado da marca aparece só no logo e em pequenos detalhes. A vitrine persuade (banner da campanha, fotos dos cômodos e as peças logo em seguida).
 
 **Key Characteristics:**
 - Chão névoa, superfícies brancas com sombra em duas camadas, nenhuma linha divisória.
-- Cantos generosos: 28px em cartões e painéis, 32px nos palcos escuros (hero, topo do rodapé), pílula em botões e navegação.
+- Cantos generosos: 28px em cartões e painéis, 32px no banner e no topo do rodapé, pílula em botões e navegação.
 - Uma família, Figtree; títulos 750 com tracking fechado e segunda parte em tom suave.
 - Cabeçalho branco translúcido (papel/80 + blur) com navegação em pílula.
 - Movimento só em CSS: cartão que sobe, fotos em dissolve.
@@ -132,7 +132,7 @@ Uma loja de casa clara e confiável: fotos grandes em cartões brancos bem arred
 Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 
 ### Primary
-- **Grafite** (tinta): texto, botão principal, pílula ativa, palcos escuros (hero, rodapé), foco. Hover do botão em **Grafite Aceso** (tinta-hover).
+- **Grafite** (tinta): texto, botão principal, pílula ativa, rodapé, foco. Hover do botão em **Grafite Aceso** (tinta-hover).
 
 ### Secondary
 - **Dourado da Marca** (dourado): logo, pontos da faixa de garantias, cursor de texto.
@@ -150,9 +150,8 @@ Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 **Fonte única:** Figtree (`next/font`), com ui-sans-serif e system-ui de reserva. Números tabulares no corpo inteiro.
 
 ### Hierarchy
-- **Display** (750, 2.75rem → 4.25rem, 0.98): título do hero, branco sobre foto.
-- **Headline** (750, 2.25rem → 3.25rem, 1.02): títulos de seção da vitrine.
-- **Title** (750, 1.75rem → 2.125rem, 1.05): título de painel ("Destaques"), nome de coleção, total. Categoria: 1.5rem → 1.875rem.
+- **Headline** (750, 2rem → 3.25rem, 1.02): título da home e da categoria.
+- **Title** (750, 1.75rem → 2.25rem, 1.05): nome do cômodo e "Combina com esta". Sobre a foto do cômodo: 1.125rem → 1.5rem.
 - **Body** (400, 1rem, 1.6): texto corrido, `max-w-prose`; nome de peça no cartão 0.9375rem → 1rem, 600.
 - **Label** (600, 0.875rem, 1.25): rótulo de campo, pílulas, termos de ficha. Botões 0.9375rem, 650. Selos 0.6875rem → 0.75rem, 600.
 
@@ -160,7 +159,7 @@ Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 
 ## Layout
 
-Contêiner de 80rem, margem 16px → 24px. Seções da vitrine com 64px → 96px de topo; categorias separadas por 56px → 80px. Grade de cartões com respiro de 12px → 20px; 2 colunas no celular, 3 a partir de `lg`. Hero em duas colunas no desktop (1.35fr | 1fr): cartão de ambiente + painel "Destaques" com trilho rolável (scroll-snap, sem barra, setas redondas).
+Contêiner de 80rem, margem 16px → 24px. Cômodos separados por 48px → 64px. Grade de cartões com respiro de 12px → 20px; 2 colunas no celular, 4 a partir de `lg`; em `xl` a home tem 5 colunas e cada cômodo ocupa só as que tem de peças.
 
 **The Espaço e Superfície Rule.** Separação é feita por espaço, mudança de superfície (papel ↔ branco ↔ grafite) e sombra; nunca por linhas divisórias, bordas ou `divide-*`.
 
@@ -172,19 +171,19 @@ Camadas com sombra macia: o chão é plano, as superfícies brancas flutuam e so
 - **Alto** (cartão sob o cursor).
 - **Botão** (sombra própria da pílula grafite, que se abre no hover).
 
-**The Sobe ao Toque Rule.** Só o que é clicável sobe: cartão de peça e de coleção sobem 4px e trocam para a sombra alta; o botão principal sobe 1px e afunda (scale 0.98) ao pressionar.
+**The Sobe ao Toque Rule.** Só o que é clicável sobe: cartão de peça e de cômodo sobem 4px e trocam para a sombra alta; o botão principal sobe 1px e afunda (scale 0.98) ao pressionar.
 
 ## Shapes
 
-Tudo arredondado e sem contorno. Raio 28px em cartões e painéis, 20px em molduras de foto e itens internos, 16px em chips e caixas de aviso, 14px em campos, 32px nos palcos grandes, pílula em botões, navegação, selos e contadores. Contornos, quando existem, são sombras internas de 1.5–2px (chip, botão contorno, campo em foco).
+Tudo arredondado e sem contorno. Raio 28px em cartões e painéis, 20px em molduras de foto e itens internos, 16px em chips e caixas de aviso, 14px em campos, 32px nos palcos grandes, pílula em botões, navegação, selos e contadores. Contornos, quando existem, são sombras internas de 1.5–2px (chip).
 
 ## Components
 
 ### Buttons
 - **Principal** (`.botao-principal`): pílula grafite, texto branco, seta que avança 3px no hover; um por tarefa. Desabilitado a 45%.
-- **Contorno** (`.botao-contorno`): pílula branca com contorno interno suave; hover névoa.
 - **Claro** (só sobre foto e faixa escura): pílula branca com hover champanhe; par translúcido (branco/15 + blur).
-- **Redondo** (`.botao-redondo`): 44px, branco com sombra; hover inverte para grafite.
+- **Loja** (`BotaoLoja`): pílula na cor da marca, com o preço daquela loja quando a peça está nas duas; selo grafite "Menor preço" na mais barata (nunca "Promoção": não é desconto).
+- **Barra de compra** (celular): botão da loja mais barata fixo embaixo, só enquanto os botões da página estão fora da tela.
 
 ### Chips
 - **Variante e entrega** (`.chip-variante`): branco, raio 16px, contorno interno de 1.5px; escolhido ganha contorno grafite de 2px + sombra.
@@ -193,13 +192,13 @@ Tudo arredondado e sem contorno. Raio 28px em cartões e painéis, 20px em moldu
 ### Cards / Containers
 - **Painel** (`.painel`): branco, 28px, sombra cartão; formulários, resumos, garantias.
 - **Cartão de peça** (`ProductTile`): moldura quadrada de 20px dentro de cartão de 28px com 8–10px de respiro; nome, "a partir de", preço e bolinhas de cor embaixo.
-- **Coleção**: foto cheia com véu grafite de baixo para cima, nome e seta redonda branca.
+- **Cômodo**: foto cheia com véu grafite de baixo para cima, nome e número de peças; leva à seção na própria home.
 
 ### Navigation
 - Cabeçalho sticky translúcido; links em pílula dentro de uma cápsula branca; ativa em grafite. Chips de categoria brancos em trilho rolável logo abaixo. Rodapé grafite com topo arredondado (32px) e links com sublinhado que corre (`.link-linha`).
 
 ### Fotos (`FotosPeca`)
-Fotos empilhadas com dissolve de 900ms (a nova cobre a anterior, nunca passa pelo branco); no cartão, só com mouse, após 250ms e a cada 2,2s. A foto cresce 4% em 900ms no hover. Fotos de fornecedor com etiqueta impressa recebem `recorte`: aproximação de 1.3× pelo canto oposto para tirar o texto do quadro. O hero usa uma foto fixa de ambiente sem texto (`CENA_HERO`), com véu grafite.
+Fotos empilhadas com dissolve de 900ms (a nova cobre a anterior, nunca passa pelo branco); no cartão, só com mouse, após 250ms e a cada 2,2s. A foto cresce 4% em 900ms no hover. Fotos de fornecedor com etiqueta impressa recebem `recorte`: aproximação de 1.3× pelo canto oposto para tirar o texto do quadro. As fotos dos cômodos (`image` em `categories`) são de ambiente, sem texto.
 
 ### Movimento
 Só CSS, curva `--ease-galeria`. Entradas (`.surgir`) e rolagem suave ficam dentro de `prefers-reduced-motion: no-preference`; o dissolve também desliga em reduced-motion.

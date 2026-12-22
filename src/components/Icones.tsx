@@ -25,14 +25,6 @@ export function IconePlay({ className = "size-5" }: P) {
   );
 }
 
-export function IconeVoltar({ className = "size-5" }: P) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} {...base}>
-      <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  );
-}
-
 export function IconeRelogio({ className = "size-4" }: P) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...base}>

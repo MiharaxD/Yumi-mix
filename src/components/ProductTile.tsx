@@ -97,10 +97,10 @@ export function ProductTile(p: Props) {
       </Link>
       {lojas.length > 0 && (
         <div
-          className={`grid gap-1.5 px-1 pb-1 sm:gap-2 sm:px-2 sm:pb-2 ${lojas.length > 1 ? "grid-cols-2" : "grid-cols-1"} ${lojas.some((l) => l.promocao) ? "pt-2" : ""}`}
+          className={`grid gap-2.5 px-1 pb-1 sm:px-2 sm:pb-2 grid-cols-1`}
         >
           {lojas.map((l) => (
-            <BotaoLoja key={l.chave} loja={l} compacto />
+            <BotaoLoja key={l.chave} loja={l} compacto comPreco={lojas.length > 1} />
           ))}
         </div>
       )}

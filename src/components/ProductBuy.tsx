@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { ImagemPeca } from "@/components/ImagemPeca";
 import { CamadasFotos, useFotoAtiva } from "@/components/FotosPeca";
 import { formatBRL } from "@/lib/money";
@@ -171,11 +171,24 @@ export function ProductBuy({
   const [variantId, setVariantId] = useState(variants[0]?.id ?? "");
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
   const ctx = useContext(FotoVarianteCtx);
+  const botoes = useRef<HTMLDivElement>(null);
+  const [botoesVisiveis, setBotoesVisiveis] = useState(true);
+
+  // celular: a barra de compra só aparece quando os botões saem da tela
+  useEffect(() => {
+    const el = botoes.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => setBotoesVisiveis(e.isIntersecting));
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const fotoDe = (v: Variant): FotoVariante => (v.imageUrl ? { url: v.imageUrl, alt: `Cor ${v.name}` } : null);
 
   if (!variant) return <p className="text-tinta-suave">Esta peça está sem variantes no momento.</p>;
 
   const lojas = lojasDaPeca(lojasInput);
+  const melhor = lojas.find((l) => l.menorPreco) ?? lojas[0];
 
   return (
     <div>
@@ -230,11 +243,11 @@ export function ProductBuy({
         </fieldset>
       )}
 
-      <div className="mt-7 mb-7">
+      <div ref={botoes} className="mt-7 mb-7">
         {lojas.length > 0 ? (
           <>
             <p className="rotulo mb-3">Onde comprar</p>
-            <div className={`grid grid-cols-1 gap-2.5 ${lojas.length > 1 ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : ""}`}>
+            <div className={`grid grid-cols-1 gap-3 ${lojas.length > 1 ? "sm:grid-cols-2 lg:grid-cols-1" : ""}`}>
               {lojas.map((l) => (
                 <BotaoLoja key={l.chave} loja={l} />
               ))}
@@ -249,6 +262,15 @@ export function ProductBuy({
           </p>
         )}
       </div>
+
+      {melhor && !botoesVisiveis && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 rounded-t-[1.5rem] bg-branco/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-alto backdrop-blur lg:hidden">
+          {melhor.precoCents == null && <p className="titulo text-xl leading-none">{formatBRL(variant.priceCents)}</p>}
+          <div className="grid min-w-0 flex-1">
+            <BotaoLoja loja={melhor} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

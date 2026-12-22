@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProductBySlug, listProducts } from "@/lib/catalog";
+import { getProductBySlug, listProducts, relatedProducts, resumoDaPeca } from "@/lib/catalog";
 import { FotoVarianteProvider, ProductBuy, ProductGallery } from "@/components/ProductBuy";
+import { ProductTile } from "@/components/ProductTile";
 import { diasUteis } from "@/components/Prazo";
 import { READY_TO_SHIP_DAYS } from "@/config";
 
@@ -67,7 +68,6 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
 
         <div className="painel px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-11">
           <h1 className="surgir titulo text-[2rem] leading-[1.05] sm:text-[2.75rem]">{product.name}</h1>
-          <p className="mt-4 max-w-prose text-base leading-relaxed text-tinta-suave sm:text-[1.0625rem]">{product.description}</p>
 
           <div className="mt-7">
             <ProductBuy
@@ -84,6 +84,8 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
               }))}
             />
           </div>
+
+          <p className="mb-6 max-w-prose text-base leading-relaxed text-tinta-suave sm:text-[1.0625rem]">{product.description}</p>
 
           <dl className="mt-2 flex flex-col gap-1.5 text-sm">
             {[
@@ -105,6 +107,19 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
         </div>
       </div>
       </FotoVarianteProvider>
+
+      <section className="pt-14 sm:pt-20" aria-labelledby="titulo-relacionadas">
+        <h2 id="titulo-relacionadas" className="titulo mb-6 text-[1.75rem] leading-tight sm:mb-8 sm:text-[2.25rem]">
+          Combina com esta. <span className="italico">Mais peças para a casa.</span>
+        </h2>
+        <ul className="grade grid-cols-2 lg:grid-cols-4">
+          {relatedProducts(product).map((p) => (
+            <li key={p.slug}>
+              <ProductTile {...resumoDaPeca(p)} />
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

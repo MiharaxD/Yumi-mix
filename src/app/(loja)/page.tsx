@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { listProducts, listCategories, hasPriceRange, minPriceCents, type Product } from "@/lib/catalog";
+import { listCategories, resumoDaPeca } from "@/lib/catalog";
 import { ProductTile } from "@/components/ProductTile";
-import { Destaques, type PecaResumo } from "@/components/Vitrine";
 import { IconeCaminhao, IconeRelogio, IconeSeta } from "@/components/Icones";
 import { diasUteis } from "@/components/Prazo";
 import { READY_TO_SHIP_DAYS } from "@/config";
-
-// foto de ambiente do hero: banheiro arrumado, sem texto do fornecedor por cima
-const CENA_HERO = "/produtos/kit_saboneteira_de_parede_2_ganchos_adesivo_sem_fu/main_images/2.jpg";
 
 // arte da campanha do topo (texto já embutido na imagem, no canto superior direito)
 const BANNER_TOPO = "/banners/natal-organizada.webp";
@@ -16,36 +12,17 @@ const BANNER_TOPO = "/banners/natal-organizada.webp";
 const botaoClaro =
   "inline-flex items-center justify-center gap-2 rounded-full bg-branco px-6 py-3.5 text-[0.9375rem] font-semibold text-tinta shadow-[0_8px_24px_-10px_rgb(0_0_0/0.5)] transition-colors hover:bg-dourado-claro";
 
-function paraPeca(p: Product): PecaResumo {
-  return {
-    slug: p.slug,
-    name: p.name,
-    images: p.images,
-    fromPriceCents: minPriceCents(p.variants),
-    priceRange: hasPriceRange(p.variants),
-    readyToShip: p.readyToShip,
-    productionDays: p.productionDays,
-    colors: p.variants.map((v) => v.colorHex),
-    shopeeUrl: p.shopeeUrl,
-    mercadoLivreUrl: p.mercadoLivreUrl,
-    shopeePriceCents: p.shopeePriceCents,
-    mercadoLivrePriceCents: p.mercadoLivrePriceCents,
-  };
-}
+const garantias = [
+  { icone: IconeRelogio, titulo: "Pronta entrega", texto: `Sai em até ${diasUteis(READY_TO_SHIP_DAYS)} depois do pagamento.` },
+  { icone: IconeCaminhao, titulo: "Entrega para todo o Brasil", texto: "Pagamento, frete e rastreio pela Shopee ou pelo Mercado Livre." },
+];
+
+// computador: 5 colunas, e cada cômodo ocupa só o que tem de peças (sem buraco na linha)
+const LARGURA = ["", "xl:col-span-1", "xl:col-span-2", "xl:col-span-3", "xl:col-span-4", "xl:col-span-5"];
+const COLUNAS = ["", "xl:grid-cols-1", "xl:grid-cols-2", "xl:grid-cols-3", "xl:grid-cols-4", "xl:grid-cols-5"];
 
 export default function HomePage() {
-  const pecas: PecaResumo[] = listProducts().map(paraPeca);
-
-  const colecoes = listCategories().filter((c) => c.products.length > 0);
-
-  const garantias = [
-    { icone: IconeRelogio, titulo: "Pronta entrega", texto: `Sai em até ${diasUteis(READY_TO_SHIP_DAYS)} depois do pagamento.` },
-    {
-      icone: IconeCaminhao,
-      titulo: "Entrega para todo o Brasil",
-      texto: "Você compra pela Shopee ou pelo Mercado Livre, com pagamento, frete e rastreio por lá.",
-    },
-  ];
+  const comodos = listCategories().filter((c) => c.products.length > 0);
 
   return (
     <>
@@ -69,42 +46,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* hero: cartão de ambiente + painel de destaques */}
-      <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-5" aria-labelledby="titulo-vitrine">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-5">
-          <div className="relative isolate min-h-[30rem] overflow-hidden rounded-[2rem] bg-tinta text-branco sm:min-h-[34rem] lg:min-h-[38rem]">
-            <Image src={CENA_HERO} alt="" fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="-z-10 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta/90 via-tinta/40 to-transparent" aria-hidden />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-              <h1 id="titulo-vitrine" className="surgir titulo text-[2.75rem] leading-[0.98] sm:text-[4.25rem]">
-                Peças para
-                <br />
-                <span className="text-branco/75">a sua casa.</span>
-              </h1>
-              <p className="surgir mt-4 max-w-sm text-base leading-relaxed text-pretty text-branco/85 [--atraso:100ms] sm:text-lg">
-                Organização e decoração em pronta entrega: sai em até {diasUteis(READY_TO_SHIP_DAYS)}, com entrega para todo o Brasil.
-              </p>
-              <div className="surgir mt-7 flex flex-wrap gap-3 [--atraso:200ms]">
-                <Link href="#pecas" className={botaoClaro}>
-                  Ver as peças <IconeSeta className="size-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
+      {/* cômodos: a pessoa vai direto ao que procura */}
+      <section id="comodos" className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-8 sm:px-6 sm:pt-12" aria-labelledby="titulo-vitrine">
+        <h1 id="titulo-vitrine" className="titulo mb-5 text-[2rem] leading-[1.02] sm:mb-7 sm:text-[3.25rem]">
+          Peças para a sua casa. <span className="italico">Escolha o cômodo.</span>
+        </h1>
+        <ul className="grade grid-cols-2 lg:grid-cols-4" aria-label="Cômodos">
+          {comodos.map((c) => (
+            <li key={c.slug}>
+              <a href={`#${c.slug}`} className="cartao group relative isolate block aspect-[4/3] overflow-hidden bg-tinta text-branco lg:aspect-square">
+                <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 300px, 47vw" className="foto-viva -z-10 object-cover" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta/85 via-tinta/15 to-transparent" aria-hidden />
+                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <span className="titulo block text-[1.125rem] leading-tight sm:text-[1.5rem]">{c.name}</span>
+                  <span className="mt-0.5 block text-xs text-branco/80 sm:text-sm">
+                    {c.products.length} {c.products.length === 1 ? "peça" : "peças"}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <div id="destaques" className="painel flex min-w-0 scroll-mt-28 flex-col overflow-hidden">
-            <div className="px-5 pt-6 pb-5 sm:px-7 sm:pt-8">
-              <h2 className="titulo text-[1.75rem] leading-[1.05] sm:text-[2.125rem]">
-                Destaques <span className="italico">do ateliê</span>
-              </h2>
-              <p className="mt-1.5 text-sm text-tinta-suave">Uma seleção para começar.</p>
-            </div>
-            <Destaques pecas={pecas} />
-          </div>
-        </div>
+      <div id="pecas" className="mx-auto grid max-w-7xl scroll-mt-28 grid-cols-1 gap-x-5 gap-y-12 px-4 pt-12 pb-6 sm:gap-y-16 sm:px-6 sm:pt-16 xl:grid-cols-5">
+        {comodos.map((c, secao) => (
+          <section key={c.slug} id={c.slug} className={`min-w-0 scroll-mt-24 ${LARGURA[Math.min(5, c.products.length)]}`} aria-labelledby={`titulo-${c.slug}`}>
+            <h2 id={`titulo-${c.slug}`} className="titulo mb-5 text-[1.75rem] leading-tight sm:mb-7 sm:text-[2.25rem]">
+              {c.name}
+            </h2>
+            <ul className={`grade grid-cols-2 lg:grid-cols-4 ${COLUNAS[Math.min(5, c.products.length)]}`} aria-label={c.name}>
+              {c.products.map((p, i) => (
+                <li key={p.slug}>
+                  <ProductTile {...resumoDaPeca(p)} priority={secao === 0 && i < 2} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
-        {/* garantias: prazo e frete visíveis antes de escolher */}
-        <ul className="painel mt-4 grid gap-5 px-5 py-6 sm:mt-5 md:grid-cols-2 md:gap-6 sm:px-8 sm:py-7" aria-label="Como funciona a compra">
+        <ul className="painel grid gap-5 xl:col-span-5 px-5 py-6 md:grid-cols-2 md:gap-6 sm:px-8 sm:py-7" aria-label="Como funciona a compra">
           {garantias.map(({ icone: Icone, titulo, texto }) => (
             <li key={titulo} className="flex items-start gap-4 md:justify-center">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-dourado-claro text-tinta">
@@ -117,72 +98,7 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {colecoes.length > 0 && (
-        <section id="pecas" className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-16 pb-6 sm:px-6 sm:pt-24" aria-labelledby="titulo-pecas">
-          <h2 id="titulo-pecas" className="titulo mb-10 text-[2.25rem] leading-[1.02] sm:mb-14 sm:text-[3.25rem]">
-            Todas as peças. <span className="italico">Em pronta entrega.</span>
-          </h2>
-
-          <div className="flex flex-col gap-14 sm:gap-20">
-            {colecoes.map((categoria) => (
-              <div key={categoria.slug}>
-                <div className="mb-5 flex items-center justify-between gap-4 sm:mb-7">
-                  <h3 className="titulo text-[1.5rem] leading-tight sm:text-[1.875rem]">{categoria.name}</h3>
-                  <Link href={`/categoria/${categoria.slug}`} className="botao-contorno shrink-0 px-4 py-2 text-sm">
-                    Ver todas <IconeSeta className="size-4" />
-                  </Link>
-                </div>
-                <ul className="grade grid-cols-2 lg:grid-cols-3" aria-label={categoria.name}>
-                  {categoria.products.map((p, i) => (
-                    <li key={p.slug}>
-                      <ProductTile {...paraPeca(p)} priority={i < 2} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {colecoes.length > 0 && (
-        <section id="colecoes" className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-16 pb-6 sm:px-6 sm:pt-24" aria-labelledby="titulo-colecoes">
-          <h2 id="titulo-colecoes" className="titulo mb-10 text-[2.25rem] leading-[1.02] sm:mb-14 sm:text-[3.25rem]">
-            Coleções. <span className="italico">Por cômodo e ocasião.</span>
-          </h2>
-          <ul className={`grade grid-cols-1 ${colecoes.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`} aria-label="Coleções">
-            {colecoes.map((categoria) => {
-              const imagem = categoria.products[0]?.images[1] ?? categoria.products[0]?.images[0];
-              return (
-                <li key={categoria.slug}>
-                  <Link
-                    href={`/categoria/${categoria.slug}`}
-                    className="cartao group relative isolate block aspect-[4/3] overflow-hidden bg-tinta text-branco sm:aspect-[5/4]"
-                  >
-                    {imagem && (
-                      <Image src={imagem.url} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="foto-viva -z-10 object-cover object-[center_85%]" />
-                    )}
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta/80 via-tinta/10 to-transparent" aria-hidden />
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-7">
-                      <span>
-                        <span className="titulo block text-[1.75rem] leading-tight sm:text-[2rem]">{categoria.name}</span>
-                        <span className="mt-1 block text-sm text-branco/75">
-                          {categoria.products.length} {categoria.products.length === 1 ? "peça" : "peças"}
-                        </span>
-                      </span>
-                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-branco text-tinta transition-transform duration-300 ease-galeria group-hover:translate-x-1">
-                        <IconeSeta className="size-5" />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      </div>
     </>
   );
 }

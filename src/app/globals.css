@@ -266,55 +266,6 @@ a {
     transform: translateY(0) scale(0.98);
   }
 
-  /* Ação secundária: pílula branca com contorno suave. */
-  .botao-contorno {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    border-radius: 999px;
-    background: var(--color-branco);
-    color: var(--color-tinta);
-    font-size: 0.9375rem;
-    font-weight: 650;
-    box-shadow: inset 0 0 0 1.5px rgb(23 24 28 / 0.14);
-    transition:
-      background-color 200ms,
-      box-shadow 200ms;
-  }
-  .botao-contorno:hover:not(:disabled) {
-    background: var(--color-nevoa);
-    box-shadow: inset 0 0 0 1.5px rgb(23 24 28 / 0.24);
-  }
-  .botao-contorno:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  /* Botão redondo de ícone (setas do trilho). */
-  .botao-redondo {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 999px;
-    background: var(--color-branco);
-    color: var(--color-tinta);
-    box-shadow: var(--shadow-cartao);
-    transition:
-      background-color 200ms,
-      color 200ms,
-      opacity 200ms;
-  }
-  .botao-redondo:hover:not(:disabled) {
-    background: var(--color-tinta);
-    color: var(--color-branco);
-  }
-  .botao-redondo:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
   /* Trilho rolável (sem barra visível; navegação pelas setas). */
   .trilho {
     scroll-snap-type: x mandatory;

@@ -5,8 +5,10 @@ import type { Category, Product } from "@/lib/catalog";
 // shopeeUrl/mercadoLivreUrl: vários links do mesmo anúncio separados por espaço (o botão alterna).
 
 export const categories: Category[] = [
-  { slug: "organizacao", name: "Organização" },
-  { slug: "decoracao-sazonal", name: "Decoração sazonal" },
+  { slug: "banheiro", name: "Banheiro", image: "/produtos/kit_saboneteira_de_parede_2_ganchos_adesivo_sem_fu/main_images/2.jpg" },
+  { slug: "cozinha", name: "Cozinha e café", image: "/produtos/suporte_gancho_bananas_multiuso_preto/main_images/1.jpg" },
+  { slug: "garagem", name: "Garagem e oficina", image: "/produtos/suporte_organizador_bancada_parafusadeira/main_images/2.jpg" },
+  { slug: "natal", name: "Natal", image: "/produtos/letreiro_feliz_natal_vermelho_decorativo_para_mesa/main_images/6.jpg" },
 ];
 
 export const products: Product[] = [
@@ -16,7 +18,7 @@ export const products: Product[] = [
     description:
       "Suporte de parede para guardar a lavadora de alta pressão (compatível com Electrolux, WAP e Vonder) fora do chão da área de serviço.",
     dimensions: "22 × 16 × 11 cm",
-    category: "organizacao",
+    category: "garagem",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/suporte_parede_lavadora_alta_pressao_organizador_c/product_videos/1.mp4",
@@ -40,7 +42,7 @@ export const products: Product[] = [
     description:
       "Três ganchos adesivos para toalhas, roupões ou utensílios. Cola na parede sem furar e já aguenta o uso do dia a dia.",
     dimensions: "6 × 6 × 4 cm (cada gancho)",
-    category: "organizacao",
+    category: "banheiro",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/kit_3_ganchos_adesivos_para_parede_tolhas_cabide_m/product_videos/1.mp4",
@@ -63,7 +65,7 @@ export const products: Product[] = [
     description:
       "Saboneteira com dreno para a água não empoçar, mais dois ganchos de apoio ao lado. Fixação adesiva, sem parafuso.",
     dimensions: "16 × 9 × 6 cm",
-    category: "organizacao",
+    category: "banheiro",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/kit_saboneteira_de_parede_2_ganchos_adesivo_sem_fu/product_videos/1.mp4",
@@ -84,7 +86,7 @@ export const products: Product[] = [
     description:
       "Organizador de copos descartáveis para o cantinho do café ou da água. Mantém a bancada livre e os copos sempre à mão.",
     dimensions: "9 × 9 × 23 cm",
-    category: "organizacao",
+    category: "cozinha",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/kit_suporte_porta_copos_descartaveis_para_cantinho/product_videos/1.mp4",
@@ -105,7 +107,7 @@ export const products: Product[] = [
     description:
       "Letreiro \"Feliz Natal\" com floco de neve, pronto para a mesa, a estante ou o centro da sala nessa época do ano.",
     dimensions: "32 × 9 × 2 cm",
-    category: "decoracao-sazonal",
+    category: "natal",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/letreiro_feliz_natal_vermelho_decorativo_para_mesa/product_videos/1.mp4",
@@ -129,7 +131,7 @@ export const products: Product[] = [
     description:
       "Saboneteira com autodrenagem: a água escoa sozinha e o sabonete fica seco por mais tempo. Pia sempre organizada.",
     dimensions: "13 × 9 × 3 cm",
-    category: "organizacao",
+    category: "banheiro",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/saboneteira_minimalista_com_autodrenagem_para_pia_/product_videos/1.mp4",
@@ -151,7 +153,7 @@ export const products: Product[] = [
     description:
       "Suporte com dreno para porta-sabão, direto na parede do banheiro, cozinha ou lavanderia. Fixação adesiva, sem parafuso.",
     dimensions: "11 × 8 × 5 cm",
-    category: "organizacao",
+    category: "banheiro",
     readyToShip: true,
     productionDays: 2,
     videoUrl: "/produtos/suporte_saboneteira_parede_autoadesiva_porta_sabao/product_videos/1.mp4",
@@ -173,7 +175,7 @@ export const products: Product[] = [
     description:
       "Deixa o cacho de bananas pendurado, longe da bancada: as frutas não amassam, não ficam marcadas e duram mais tempo bonitas. Base redonda e estável, haste curva com acabamento preto fosco que combina com qualquer cozinha. Multiuso: também segura uvas, chaveiros, fones de ouvido ou bijuterias.",
     dimensions: "15 cm de base × 23 cm de altura",
-    category: "organizacao",
+    category: "cozinha",
     readyToShip: true,
     productionDays: 2,
     mercadoLivreUrl: "https://produto.mercadolivre.com.br/MLB-5034767031-suporte-gancho-para-pendurar-bananas-multiuso-preto-_JM",
@@ -194,7 +196,7 @@ export const products: Product[] = [
     description:
       "Guarda a parafusadeira encaixada embaixo da prateleira ou da bancada, sempre no lugar e pronta para pegar. Libera a superfície de trabalho e evita quedas. Instalação com parafusos, rápida e firme; as aberturas laterais deixam a peça leve. Compatível com modelos comuns (Makita, Bosch, DeWalt, Black+Decker, Vonder): confira as medidas antes de comprar.",
     dimensions: "14 × 8 × 8 cm",
-    category: "organizacao",
+    category: "garagem",
     readyToShip: true,
     productionDays: 2,
     mercadoLivreUrl: "https://www.mercadolivre.com.br/suporte-organizador-fixo-bancada-para-parafusadeira/up/MLBU4682529222",
@@ -214,7 +216,7 @@ export const products: Product[] = [
     description:
       "Organiza a pasta e até quatro escovas de dente na parede, longe da bancada molhada da pia. As escovas ficam em pé, separadas umas das outras, e secam mais rápido. Instalação sem furos com fita dupla face: é só limpar o azulejo, colar e usar. Funciona no banheiro ou dentro do box. Peça compacta e discreta, disponível em preto ou branco.",
     dimensions: "14 × 2,5 × 2,5 cm",
-    category: "organizacao",
+    category: "banheiro",
     readyToShip: true,
     productionDays: 2,
     shopeeUrl: "https://shopee.com.br/Suporte-para-Escova-de-Dente-e-Pasta-Adesivo-Sem-Furar-i.1795481518.58223654093",

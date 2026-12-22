@@ -14,7 +14,12 @@ export type Variant = {
   imageUrl?: string;
 };
 
-export type Category = { slug: string; name: string };
+export type Category = {
+  slug: string;
+  name: string;
+  /** foto do cômodo na home (sem texto por cima) */
+  image: string;
+};
 
 export type Product = {
   slug: string;
@@ -56,10 +61,34 @@ export function getCategoryBySlug(slug: string): CategoryWithProducts | undefine
   return categoria && comPecas(categoria);
 }
 
+/** Outras peças para a página do produto: primeiro as do mesmo cômodo. */
+export function relatedProducts(product: Product, max = 4): Product[] {
+  const outras = products.filter((p) => p.slug !== product.slug);
+  return [...outras.filter((p) => p.category === product.category), ...outras.filter((p) => p.category !== product.category)].slice(0, max);
+}
+
 export function minPriceCents(variants: { priceCents: number }[]): number {
   return variants.reduce((min, v) => Math.min(min, v.priceCents), Infinity);
 }
 
 export function hasPriceRange(variants: { priceCents: number }[]): boolean {
   return new Set(variants.map((v) => v.priceCents)).size > 1;
+}
+
+/** O que o cartão da peça precisa saber. */
+export function resumoDaPeca(p: Product) {
+  return {
+    slug: p.slug,
+    name: p.name,
+    images: p.images,
+    fromPriceCents: minPriceCents(p.variants),
+    priceRange: hasPriceRange(p.variants),
+    readyToShip: p.readyToShip,
+    productionDays: p.productionDays,
+    colors: p.variants.map((v) => v.colorHex),
+    shopeeUrl: p.shopeeUrl,
+    mercadoLivreUrl: p.mercadoLivreUrl,
+    shopeePriceCents: p.shopeePriceCents,
+    mercadoLivrePriceCents: p.mercadoLivrePriceCents,
+  };
 }

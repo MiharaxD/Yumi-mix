@@ -21,7 +21,7 @@ Yumi Mix é um catálogo online de decoração e organização para casa. Sucess
 
 ## Positioning
 
-Loja pequena, peças em pronta entrega, organizadas por categoria (Organização, Decoração sazonal).
+Loja pequena, peças em pronta entrega, organizadas por cômodo (Banheiro, Cozinha e café, Garagem e oficina, Natal).
 
 ## Capabilities and Constraints
 
