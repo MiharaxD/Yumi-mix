@@ -22,13 +22,18 @@ describe("catálogo", () => {
 
   it("toda peça aparece em uma categoria", () => {
     expect(listCategories().flatMap((c) => c.products)).toHaveLength(products.length);
-    for (const c of categories) expect(existsSync(`public${c.image}`), c.image).toBe(true);
+    for (const c of categories) {
+      expect(existsSync(`public${c.image}`), c.image).toBe(true);
+      expect(c.cor).toMatch(/^#[0-9a-f]{6}$/);
+    }
   });
 
   it.each(products.map((p) => [p.slug, p] as const))("%s está completa", (_slug, p) => {
     expect(p.name && p.description && p.dimensions).toBeTruthy();
     expect(p.images.length).toBeGreaterThan(0);
     expect(p.variants.length).toBeGreaterThan(0);
+    expect(p.highlights.length).toBeGreaterThan(0);
+    expect(p.highlights.length).toBeLessThanOrEqual(3);
     for (const v of p.variants) {
       expect(v.priceCents > 0 && Number.isInteger(v.priceCents)).toBe(true);
       expect(v.colorHex).toMatch(/^#[0-9a-f]{6}$/);
@@ -80,6 +85,7 @@ describe("preço", () => {
     const duas = { shopeeUrl: "https://shopee.com.br/a", mercadoLivreUrl: "https://mercadolivre.com.br/b" };
     const maisBarata = (l: ReturnType<typeof lojasDaPeca>) => l.filter((x) => x.menorPreco).map((x) => x.chave);
     expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 1862, mercadoLivrePriceCents: 2190 }))).toEqual(["shopee"]);
+    expect(lojasDaPeca({ ...duas, shopeePriceCents: 1862, mercadoLivrePriceCents: 2190 }).map((l) => l.chave)).toEqual(["shopee", "ml"]);
     expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 2500, mercadoLivrePriceCents: 2190 }))).toEqual(["ml"]);
     expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 2000, mercadoLivrePriceCents: 2000 }))).toEqual([]);
     expect(maisBarata(lojasDaPeca({ ...duas, shopeePriceCents: 1862 }))).toEqual([]);

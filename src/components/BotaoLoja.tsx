@@ -46,12 +46,11 @@ export function BotaoLoja({ loja, compacto = false, comPreco = true }: { loja: L
       aria-label={compacto ? `${rotulo} (abre em nova aba)` : undefined}
       className={
         compacto
-          ? "botao-loja relative min-w-0 !justify-start gap-1.5 px-3 py-2 text-[0.8125rem] shadow-[0_6px_14px_-8px_rgb(23_24_28/0.45)]"
+          ? "botao-loja relative min-w-0 !justify-start gap-1.5 px-3 py-2 min-h-11 text-[0.8125rem] shadow-[0_6px_14px_-8px_rgb(23_24_28/0.45)]"
           : "botao-loja relative min-w-0 px-5 py-3 text-center"
       }
       style={{ backgroundColor: marca.fundo, color: marca.texto }}
     >
-      {/* logo recortado com o próprio fundo da marca, por isso some no botão */}
       {/* eslint-disable-next-line @next/next/no-img-element -- logo pequeno, sem otimização */}
       <img
         src={marca.logo}
@@ -63,8 +62,8 @@ export function BotaoLoja({ loja, compacto = false, comPreco = true }: { loja: L
       {loja.menorPreco && (
         <span
           aria-hidden
-          className={`absolute right-3 rounded-full bg-tinta font-bold tracking-wide text-branco uppercase shadow-[0_4px_10px_-4px_rgb(23_24_28/0.5)] ${
-            compacto ? "-top-2 px-1.5 py-px text-[0.5625rem]" : "-top-2.5 px-2 py-0.5 text-[0.6875rem]"
+          className={`absolute right-3 rounded-full bg-tinta font-bold text-branco shadow-[0_4px_10px_-4px_rgb(23_24_28/0.5)] ${
+            compacto ? "-top-2.5 px-2 text-xs" : "-top-2.5 px-2 py-0.5 text-xs"
           }`}
         >
           Menor preço

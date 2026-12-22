@@ -116,14 +116,21 @@ a {
     border-radius: var(--radius-cartao);
     box-shadow: var(--shadow-cartao);
     transition:
-      transform 400ms var(--ease-galeria),
-      box-shadow 400ms var(--ease-galeria);
+      transform 250ms var(--ease-galeria),
+      box-shadow 250ms var(--ease-galeria);
   }
   @media (hover: hover) {
     .cartao:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-alto);
     }
+  }
+
+  /* resposta ao toque: só quando o próprio cartão ou o link da peça é pressionado */
+  .cartao:is(a):active,
+  .cartao:has(> a:active) {
+    transform: scale(0.98);
+    transition-duration: 160ms;
   }
 
   /* Moldura: onde a foto mora (cantos arredondados, foto preenche). */

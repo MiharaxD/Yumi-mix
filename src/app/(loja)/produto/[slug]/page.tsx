@@ -62,6 +62,7 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
             name={product.name}
             images={product.images}
             video={product.videoUrl}
+            videoReal={product.videoReal}
             fotosVariantes={product.variants.flatMap((v) => (v.imageUrl ? [{ url: v.imageUrl, alt: `${product.name}, cor ${v.name}` }] : []))}
           />
         </div>
@@ -72,6 +73,7 @@ export default async function ProductPage(props: PageProps<"/produto/[slug]">) {
           <div className="mt-7">
             <ProductBuy
               lojas={product}
+              destaques={product.highlights}
               readyToShip={product.readyToShip}
               productionDays={product.productionDays}
               variants={product.variants.map((v) => ({

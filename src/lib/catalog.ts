@@ -19,11 +19,17 @@ export type Category = {
   name: string;
   /** foto do cômodo na home (sem texto por cima) */
   image: string;
+  /** cor de fundo do painel do cômodo; texto por cima só em grafite */
+  cor: string;
 };
 
 export type Product = {
   slug: string;
   name: string;
+  /** nome curto para o cartão */
+  shortName?: string;
+  /** até 3 benefícios, só o que a descrição confirma */
+  highlights: string[];
   description: string;
   dimensions: string;
   /** slug da categoria */
@@ -32,6 +38,8 @@ export type Product = {
   /** dias úteis para produzir, usado só sem pronta entrega */
   productionDays: number;
   videoUrl?: string;
+  /** gravação real da peça: aparece logo depois da capa */
+  videoReal?: boolean;
   shopeeUrl?: string;
   shopeePriceCents?: number;
   mercadoLivreUrl?: string;
@@ -79,7 +87,7 @@ export function hasPriceRange(variants: { priceCents: number }[]): boolean {
 export function resumoDaPeca(p: Product) {
   return {
     slug: p.slug,
-    name: p.name,
+    name: p.shortName ?? p.name,
     images: p.images,
     fromPriceCents: minPriceCents(p.variants),
     priceRange: hasPriceRange(p.variants),

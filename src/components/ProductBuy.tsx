@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { ImagemPeca } from "@/components/ImagemPeca";
 import { CamadasFotos, useFotoAtiva } from "@/components/FotosPeca";
 import { formatBRL } from "@/lib/money";
-import { IconePlay } from "@/components/Icones";
+import { IconeCerto, IconePlay } from "@/components/Icones";
 import { BotaoLoja } from "@/components/BotaoLoja";
 import { lojasDaPeca, type LojasInput } from "@/lib/lojas";
 import { SeloPrazo } from "@/components/Prazo";
@@ -31,11 +31,13 @@ export function ProductGallery({
   images,
   name,
   video,
+  videoReal = false,
   fotosVariantes = [],
 }: {
   images: Img[];
   name: string;
   video?: string | null;
+  videoReal?: boolean;
   fotosVariantes?: { url: string; alt: string }[];
 }) {
   const { atual, anterior, ir } = useFotoAtiva();
@@ -44,20 +46,42 @@ export function ProductGallery({
   const toque = useRef<number | null>(null);
   const [vendoVideo, setVendoVideo] = useState(false);
   const total = images.length;
-  // o vídeo entra como último item da galeria, depois das fotos
+  // gravação real entra logo depois da capa; os outros vídeos, no fim
+  const posVideo = video ? (videoReal ? Math.min(1, total) : total) : -1;
   const itens = total + (video ? 1 : 0);
-  const selecionado = vendoVideo ? total : atual;
+  const selecionado = vendoVideo ? posVideo : video && atual >= posVideo ? atual + 1 : atual;
 
   function escolher(i: number) {
     ctx?.fixar(null); // miniatura clicada volta para as fotos da galeria
-    if (video && i === total) return setVendoVideo(true);
+    if (i === posVideo) return setVendoVideo(true);
     setVendoVideo(false);
-    ir(i);
+    ir(video && i > posVideo ? i - 1 : i);
   }
 
   function passar(direcao: 1 | -1) {
     escolher((selecionado + direcao + itens) % itens);
   }
+
+  const ordem = Array.from({ length: itens }, (_, i) => i);
+  const botaoVideo = video && (
+            <button
+              key="video"
+              type="button"
+              onClick={() => escolher(posVideo)}
+              aria-label="Ver vídeo da peça"
+              aria-pressed={vendoVideo}
+              className={`group relative rounded-[0.875rem] transition-[opacity,box-shadow] duration-300 ${vendoVideo ? "shadow-[0_0_0_2px_var(--color-tinta)]" : "opacity-80 hover:opacity-100"}`}
+            >
+              <span className="moldura block aspect-[4/3] rounded-[0.875rem] lg:aspect-square">
+                {images[0] && <ImagemPeca src={images[0].url} alt="" sizes="(min-width: 1024px) 96px, 34vw" inteira={false} />}
+                <span className="absolute inset-0 z-[2] grid place-items-center bg-tinta/35">
+                  <span className="grid size-8 place-items-center rounded-full bg-branco text-tinta shadow-[0_4px_12px_-4px_rgb(0_0_0/0.4)]">
+                    <IconePlay className="size-4 translate-x-px" />
+                  </span>
+                </span>
+              </span>
+            </button>
+  );
 
   return (
     <div className="flex flex-col gap-2.5 lg:flex-row-reverse lg:gap-3">
@@ -98,6 +122,18 @@ export function ProductGallery({
             aria-label={`Vídeo de ${name}`}
           />
         )}
+        {video && videoReal && !vendoVideo && (
+          <button
+            type="button"
+            onClick={() => escolher(posVideo)}
+            className="absolute bottom-3 left-3 z-[5] inline-flex min-h-11 items-center gap-2 rounded-full bg-branco/95 py-1.5 pr-4 pl-2 text-sm font-semibold shadow-cartao transition-colors hover:bg-dourado-claro"
+          >
+            <span className="grid size-7 place-items-center rounded-full bg-tinta text-branco">
+              <IconePlay className="size-3.5 translate-x-px" />
+            </span>
+            Veja de perto
+          </button>
+        )}
         {itens > 1 && (
           <span className="pointer-events-none absolute top-3 right-3 z-[5] rounded-full bg-branco/95 px-2.5 py-1 text-xs font-semibold tabular-nums shadow-[0_2px_8px_-2px_rgb(23_24_28/0.18)] lg:hidden" aria-hidden>
             {selecionado + 1} / {itens}
@@ -119,7 +155,7 @@ export function ProductGallery({
             (e.currentTarget.children[prox] as HTMLElement | undefined)?.focus();
           }}
         >
-          {images.map((img, i) => (
+          {ordem.map((i) => i === posVideo ? botaoVideo : ((img) => (
             <button
               key={img.url}
               type="button"
@@ -132,25 +168,7 @@ export function ProductGallery({
                 <ImagemPeca src={img.url} alt="" sizes="(min-width: 1024px) 96px, 34vw" inteira={false} />
               </span>
             </button>
-          ))}
-          {video && (
-            <button
-              type="button"
-              onClick={() => escolher(total)}
-              aria-label="Ver vídeo da peça"
-              aria-pressed={vendoVideo}
-              className={`group relative rounded-[0.875rem] transition-[opacity,box-shadow] duration-300 ${vendoVideo ? "shadow-[0_0_0_2px_var(--color-tinta)]" : "opacity-80 hover:opacity-100"}`}
-            >
-              <span className="moldura block aspect-[4/3] rounded-[0.875rem] lg:aspect-square">
-                {images[0] && <ImagemPeca src={images[0].url} alt="" sizes="(min-width: 1024px) 96px, 34vw" inteira={false} />}
-                <span className="absolute inset-0 z-[2] grid place-items-center bg-tinta/35">
-                  <span className="grid size-8 place-items-center rounded-full bg-branco text-tinta shadow-[0_4px_12px_-4px_rgb(0_0_0/0.4)]">
-                    <IconePlay className="size-4 translate-x-px" />
-                  </span>
-                </span>
-              </span>
-            </button>
-          )}
+          ))(images[posVideo >= 0 && i > posVideo ? i - 1 : i]))}
         </div>
       )}
     </div>
@@ -159,11 +177,13 @@ export function ProductGallery({
 
 export function ProductBuy({
   variants,
+  destaques,
   readyToShip,
   productionDays,
   lojas: lojasInput,
 }: {
   variants: Variant[];
+  destaques: string[];
   readyToShip: boolean;
   productionDays: number;
   lojas: LojasInput;
@@ -199,6 +219,17 @@ export function ProductBuy({
         </p>
         <SeloPrazo readyToShip={readyToShip} productionDays={productionDays} />
       </div>
+
+      <ul className="mt-5 flex flex-col gap-2 text-[0.9375rem] font-medium" aria-label="Por que levar">
+        {destaques.map((d) => (
+          <li key={d} className="flex items-center gap-2.5">
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-dourado-claro">
+              <IconeCerto className="size-3.5" />
+            </span>
+            {d}
+          </li>
+        ))}
+      </ul>
 
       {variants.length > 1 && (
         <fieldset className="mt-6 min-w-0">
