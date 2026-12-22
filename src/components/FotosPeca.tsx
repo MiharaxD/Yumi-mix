@@ -71,8 +71,15 @@ export function useCicloFotos(total: number, intervaloMs = 2200) {
 // fotos de fornecedor com etiqueta de texto no canto superior esquerdo: aproxima pelo canto oposto para tirá-la do quadro
 const COM_ETIQUETA = ["/produtos/kit_3_ganchos_adesivos_para_parede_tolhas_cabide_m/"];
 function recorte(url: string) {
+  // capa.jpg já vem recortada, sem etiqueta
+  if (url.endsWith("/capa.jpg")) return "";
   return COM_ETIQUETA.some((p) => url.startsWith(p)) ? "origin-bottom-right scale-[1.3]" : "";
 }
+
+// ponto de foco para o corte 3:2 do cartão largo não esconder a peça
+const FOCO: Record<string, string> = {
+  "/produtos/suporte_escova_dente_pasta_adesivo_sem_furar/main_images/preto.jpg": "50% 8%",
+};
 
 function camada(i: number, atual: number, anterior: number | null) {
   // a nova surge por cima; a anterior fica opaca por baixo até a nova cobrir
@@ -111,6 +118,7 @@ export function CamadasFotos({
         priority={priority && i === 0}
         onLoad={() => onCarregada?.(i)}
         draggable={false}
+        style={{ objectPosition: FOCO[f.url] }}
         className={`object-cover transition-opacity ease-in-out motion-reduce:transition-none ${recorte(f.url)} ${camada(i, atual, anterior)}`}
       />
     ) : null,

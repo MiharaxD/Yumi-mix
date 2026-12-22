@@ -21,6 +21,8 @@ type Props = {
   productionDays: number;
   colors: string[];
   priority?: boolean;
+  /** no celular ocupa as duas colunas, com foto 3:2 */
+  largo?: boolean;
 } & LojasInput;
 
 /** Cartão de peça: foto grande arredondada, nome e preço embaixo. Sob o mouse, sobe e as fotos passam por dissolve. */
@@ -39,11 +41,11 @@ export function ProductTile(p: Props) {
         href={`/produto/${p.slug}`}
         className="flex flex-1 flex-col rounded-[1.25rem]"
       >
-        <div className="moldura aspect-square w-full bg-papel">
+        <div className={`moldura w-full bg-papel ${p.largo ? "aspect-square max-lg:aspect-[3/2]" : "aspect-square"}`}>
           <span className="foto-viva absolute inset-0 block mix-blend-multiply">
             <CamadasFotos
               fotos={p.images}
-              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, 47vw"
+              sizes={`(min-width: 1280px) 400px, (min-width: 1024px) 31vw, ${p.largo ? "94vw" : "47vw"}`}
               atual={ciclo.atual}
               anterior={ciclo.anterior}
               montadas={ciclo.montadas}
@@ -51,12 +53,15 @@ export function ProductTile(p: Props) {
               onCarregada={ciclo.marcarCarregada}
             />
           </span>
-          <SeloPrazo
-            readyToShip={p.readyToShip}
-            productionDays={p.productionDays}
-            compact
-            className="absolute top-2 right-2 z-[3] whitespace-nowrap sm:top-3 sm:right-3"
-          />
+          {/* pronta entrega é o normal da loja; o selo só avisa quando o prazo é outro */}
+          {!p.readyToShip && (
+            <SeloPrazo
+              readyToShip={false}
+              productionDays={p.productionDays}
+              compact
+              className="absolute top-2 right-2 z-[3] whitespace-nowrap sm:top-3 sm:right-3"
+            />
+          )}
           <IndicadorFotos
             total={p.images.length}
             atual={ciclo.atual}
@@ -80,13 +85,13 @@ export function ProductTile(p: Props) {
             </p>
             {p.colors.length > 1 && (
               <span
-                className="flex -space-x-1 pb-1"
+                className="flex gap-1 pb-1"
                 aria-label={`${p.colors.length} cores`}
               >
                 {p.colors.map((c) => (
                   <span
                     key={c}
-                    className="size-3.5 rounded-full ring-2 ring-branco"
+                    className="size-3.5 rounded-full ring-1 ring-tinta/35 ring-inset"
                     style={{ backgroundColor: c }}
                   />
                 ))}
@@ -97,7 +102,7 @@ export function ProductTile(p: Props) {
       </Link>
       {lojas.length > 0 && (
         <div
-          className={`grid gap-2.5 px-1 pb-1 sm:px-2 sm:pb-2 grid-cols-1`}
+          className={`grid grid-cols-1 gap-3 px-1 pb-1 sm:px-2 sm:pb-2 ${lojas.length > 1 ? "pt-2" : ""}`}
         >
           {lojas.map((l) => (
             <BotaoLoja key={l.chave} loja={l} compacto comPreco={lojas.length > 1} />

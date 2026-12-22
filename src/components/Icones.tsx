@@ -43,3 +43,11 @@ export function IconeCaminhao({ className = "size-5" }: P) {
     </svg>
   );
 }
+
+export function IconeCerto({ className = "size-4" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} strokeWidth={2.5}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  );
+}

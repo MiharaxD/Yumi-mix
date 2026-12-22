@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategoryBySlug, hasPriceRange, listCategories, minPriceCents } from "@/lib/catalog";
+import { getCategoryBySlug, listCategories, resumoDaPeca } from "@/lib/catalog";
 import { ProductTile } from "@/components/ProductTile";
 
 export const dynamicParams = false;
@@ -21,6 +21,10 @@ export default async function CategoryPage(props: PageProps<"/categoria/[slug]">
   const categoria = getCategoryBySlug(slug);
   if (!categoria) notFound();
 
+  // número ímpar de peças: a última ocupa as duas colunas do celular
+  const total = categoria.products.length;
+  const ehLargo = (i: number) => total % 2 === 1 && i === total - 1;
+
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
       <nav aria-label="Trilha" className="py-3 sm:py-4">
@@ -37,7 +41,8 @@ export default async function CategoryPage(props: PageProps<"/categoria/[slug]">
         </ol>
       </nav>
 
-      <h1 className="titulo pt-2 pb-8 text-[2.25rem] leading-[1.02] sm:pb-10 sm:text-[3.25rem]">
+      <div className="-mx-2 rounded-[2rem] px-2.5 pt-7 pb-2.5 sm:mx-0 sm:p-6 sm:pt-9" style={{ backgroundColor: categoria.cor }}>
+      <h1 className="titulo px-1.5 pb-6 text-[2.25rem] leading-[1.02] sm:pb-8 sm:text-[3.25rem]">
         {categoria.name}.{" "}
         <span className="italico">
           {categoria.products.length} {categoria.products.length === 1 ? "peça" : "peças"}.
@@ -47,22 +52,8 @@ export default async function CategoryPage(props: PageProps<"/categoria/[slug]">
       {categoria.products.length > 0 ? (
         <ul className="grade grid-cols-2 lg:grid-cols-3" aria-label={categoria.name}>
           {categoria.products.map((p, i) => (
-            <li key={p.slug}>
-              <ProductTile
-                slug={p.slug}
-                name={p.name}
-                images={p.images}
-                fromPriceCents={minPriceCents(p.variants)}
-                priceRange={hasPriceRange(p.variants)}
-                readyToShip={p.readyToShip}
-                productionDays={p.productionDays}
-                colors={p.variants.map((v) => v.colorHex)}
-                shopeeUrl={p.shopeeUrl}
-                mercadoLivreUrl={p.mercadoLivreUrl}
-                shopeePriceCents={p.shopeePriceCents}
-                mercadoLivrePriceCents={p.mercadoLivrePriceCents}
-                priority={i < 2}
-              />
+            <li key={p.slug} className={ehLargo(i) ? "max-lg:col-span-2" : ""}>
+              <ProductTile {...resumoDaPeca(p)} largo={ehLargo(i)} priority={i < 2} />
             </li>
           ))}
         </ul>
@@ -71,6 +62,7 @@ export default async function CategoryPage(props: PageProps<"/categoria/[slug]">
           Nenhuma peça nesta categoria ainda.
         </p>
       )}
+      </div>
     </div>
   );
 }
