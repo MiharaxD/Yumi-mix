@@ -1,5 +1,4 @@
 import { IconeRelogio } from "@/components/Icones";
-import { READY_TO_SHIP_DAYS } from "@/config";
 
 export function diasUteis(n: number) {
   return `${n} ${n === 1 ? "dia útil" : "dias úteis"}`;
@@ -37,5 +36,3 @@ export function SeloPrazo({
     </span>
   );
 }
-
-export { READY_TO_SHIP_DAYS };

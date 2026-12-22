@@ -15,25 +15,21 @@ export const OG_CORES = {
 
 const TIPOS: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
 
-/**
- * Lê um arquivo de `public/` (ou uma foto enviada pelo admin, servida em /media/…)
- * e devolve como data URI (o ImageResponse não busca URLs relativas).
- */
+/** Lê um arquivo de `public/` e devolve como data URI (o ImageResponse não busca URLs relativas). */
 export async function publicDataUri(publicPath: string): Promise<string> {
   const rel = publicPath.replace(/^\/+/, "");
-  const isMedia = rel.startsWith("media/");
   // raiz fixa por chamada: evita que o build rastreie o projeto inteiro
-  const root = path.join(/* turbopackIgnore: true */ process.cwd(), isMedia ? "uploads" : "public");
-  const file = path.join(root, isMedia ? rel.slice("media/".length) : rel);
+  const root = path.join(/* turbopackIgnore: true */ process.cwd(), "public");
+  const file = path.join(root, rel);
   if (!file.startsWith(root + path.sep)) throw new Error("Caminho inválido.");
   const bytes = await readFile(file);
   const tipo = TIPOS[path.extname(file).toLowerCase()] ?? "application/octet-stream";
   return `data:${tipo};base64,${bytes.toString("base64")}`;
 }
 
-/** URL base pública: APP_URL ou o domínio do Railway. */
+/** URL base pública: APP_URL ou o domínio de produção que o Vercel informa sozinho. */
 export function siteUrl(): URL | undefined {
-  const base = process.env.APP_URL?.trim() || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : "");
+  const base = process.env.APP_URL?.trim() || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
   try {
     return base ? new URL(base) : undefined;
   } catch {

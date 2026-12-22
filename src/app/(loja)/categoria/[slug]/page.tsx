@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategoryBySlug, hasPriceRange, minPriceCents } from "@/lib/catalog";
+import { getCategoryBySlug, hasPriceRange, listCategories, minPriceCents } from "@/lib/catalog";
 import { ProductTile } from "@/components/ProductTile";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listCategories().map((x) => ({ slug: x.slug }));
+}
 
 export async function generateMetadata(props: PageProps<"/categoria/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const categoria = await getCategoryBySlug(slug);
+  const categoria = getCategoryBySlug(slug);
   return { title: categoria?.name ?? "Categoria não encontrada" };
 }
 
 export default async function CategoryPage(props: PageProps<"/categoria/[slug]">) {
   const { slug } = await props.params;
-  const categoria = await getCategoryBySlug(slug);
+  const categoria = getCategoryBySlug(slug);
   if (!categoria) notFound();
 
   return (

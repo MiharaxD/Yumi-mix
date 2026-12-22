@@ -1,32 +1,28 @@
 @AGENTS.md
 
-# Yumi Mix — loja de impressão 3D (versão de TESTE, deploy no Railway)
+# Yumi Mix — catálogo de decoração e organização
 
-Loja autoral de decoração impressa em 3D, **só vitrine**: catálogo → página da peça com botões para o anúncio na **Shopee** e no **Mercado Livre** (a compra, o pagamento e o frete acontecem lá) → painel admin. Sem pedido sob medida na loja (removido). Banco em Postgres hospedado (Neon), compartilhado entre dev local e produção.
-Stack: Next.js 16.4 (App Router, Turbopack, `cacheComponents` desligado) · React 19.3 · TypeScript 5 · Tailwind 4.3 · Prisma **6.19** + Postgres (Neon) · zod 4 · vitest 5. Node 20.19+ (testado no 24).
+Site **só catálogo**: vitrine → página da peça com botões para o anúncio na **Shopee** e no **Mercado Livre** (compra, pagamento e frete acontecem lá). Sem banco, sem admin e sem login: os produtos ficam em `src/data/catalogo.ts` e o site inteiro é gerado no build.
+Stack: Next.js 16.4 (App Router, Turbopack) · React 19.3 · TypeScript 5 · Tailwind 4.3 · vitest 5. Node 20.19+ (testado no 24).
 
 ## Comandos
-- Instalar: `npm install` (o `postinstall` roda `prisma generate`)
-- Banco do zero: `npm run db:setup` (migrate deploy + seed) · recarregar catálogo: `npm run db:seed`
-- Rodar: `npm run dev` → http://localhost:3000 (admin em /admin)
-- Validar: `npm run build` · `npm run lint` · `npm test`
-- Nova migração: `npx prisma migrate dev --name <nome>` (pare o `npm run dev` antes: no Windows ele trava a DLL do Prisma)
-- Só com pedido explícito: `npx prisma migrate reset` (apaga o banco), qualquer comando que acesse rede além de `npm install`.
+- Instalar: `npm install` · Rodar: `npm run dev` → http://localhost:3000
+- Validar: `npm test` · `npm run lint` · `npm run build`
+- Só com pedido explícito: qualquer comando que acesse rede além de `npm install`.
 
 ## Invariantes
-- A loja não vende direto: sem carrinho, checkout ou pagamento. Cada produto tem `shopeeUrl`/`mercadoLivreUrl` (validados por domínio em `src/lib/product-admin.ts`); sem nenhum, a peça aparece como "em breve". Não automatizar compra nos marketplaces (sem API de comprador; robô viola os termos).
-- Uploads em `./uploads` (fora de `public/`), tipo validado pelos bytes: sob medida só por `/api/admin/uploads/[id]` com sessão de admin; fotos/vídeo de produto por `/media/produtos/<uuid>`; `.3mf` nunca público, só pelo link assinado de `/api/arquivo-3d`.
-- Transições de status só pelas funções de `src/lib/status.ts`.
+- Sem banco de dados, carrinho, checkout, pagamento ou admin. Editar peça = editar `src/data/catalogo.ts` e publicar.
+- Cada peça tem `shopeeUrl`/`mercadoLivreUrl` (domínios conferidos em `tests/catalogo.test.ts`). Não automatizar compra nos marketplaces (sem API de comprador; robô viola os termos).
 - Dinheiro em centavos (Int).
-- Fora de escopo (não adicionar sem pedido): avisos para a dona por email/Telegram (só existe o email de rastreio ao cliente, via Resend), login de cliente, cupons, avaliações, dark mode, i18n.
-- Dependências travadas: next, react, typescript, tailwindcss, eslint, prisma/@prisma/client, zod, vitest, sharp (só para gerar o preview de link em JPEG). Qualquer outra: perguntar antes.
-- Segredos em `.env.local` (admin, `APP_URL`) e `.env` (`DATABASE_URL`/`DATABASE_URL_UNPOOLED` — o Prisma CLI só lê `.env`); nomes em `.env.example`. Nunca commitar `.env`, `.env.local`, `uploads/`.
+- Fora de escopo (não adicionar sem pedido): login de cliente, cupons, avaliações, dark mode, i18n.
+- Dependências travadas: next, react, typescript, tailwindcss, eslint, vitest, sharp (preview de link em JPEG). Qualquer outra: perguntar antes.
+- Nunca commitar `.env*` (só `.env.example`).
 - Visual: seguir `DESIGN.md` (loja clara e arredondada: cartões brancos com sombra macia, botões em pílula, sem linhas divisórias, dourado só em detalhes). Produto/público em `PRODUCT.md`.
 
 ## Estilo
 - Interface e mensagens de erro em pt-BR, tratando por "você"; código e identificadores em inglês, comentários em pt-BR curtos.
-- Valores BRL via `formatBRL` (`src/lib/money.ts`). Validação com zod, erros por campo.
-- Componentes de servidor por padrão; `"use client"` só onde há estado/efeito. Páginas com banco usam `export const dynamic = "force-dynamic"`.
+- Valores BRL via `formatBRL` (`src/lib/money.ts`).
+- Componentes de servidor por padrão; `"use client"` só onde há estado/efeito. Páginas com `[slug]` usam `generateStaticParams` + `dynamicParams = false`.
 
 ## Protocolo de consulta (antes de qualquer tarefa)
 1. Leia `docs/context/ROUTES.md` e vá direto aos caminhos do tipo de tarefa.

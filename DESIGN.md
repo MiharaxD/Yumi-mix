@@ -118,31 +118,30 @@ components:
 
 **Creative North Star: "A Loja Clara"** (régua de capricho: Apple Store e Allbirds).
 
-Uma loja de casa clara e confiável: fotos grandes em cartões brancos bem arredondados que flutuam sobre um chão névoa, muito respiro e sombra macia no lugar de linhas. Grafite no texto e na ação principal; o dourado da marca aparece só no logo e em pequenos detalhes. A vitrine persuade (hero de ambiente, destaques, coleções, faixa escura "sob medida"); carrinho, checkout e pagamento usam o mesmo material com contenção: painéis brancos, um botão grafite por tarefa.
+Uma loja de casa clara e confiável: fotos grandes em cartões brancos bem arredondados que flutuam sobre um chão névoa, muito respiro e sombra macia no lugar de linhas. Grafite no texto e na ação principal; o dourado da marca aparece só no logo e em pequenos detalhes. A vitrine persuade (hero de ambiente, destaques, coleções).
 
 **Key Characteristics:**
 - Chão névoa, superfícies brancas com sombra em duas camadas, nenhuma linha divisória.
-- Cantos generosos: 28px em cartões e painéis, 32px nos palcos escuros (hero, faixa sob medida, topo do rodapé), pílula em botões e navegação.
+- Cantos generosos: 28px em cartões e painéis, 32px nos palcos escuros (hero, topo do rodapé), pílula em botões e navegação.
 - Uma família, Figtree; títulos 750 com tracking fechado e segunda parte em tom suave.
-- Cabeçalho branco translúcido (papel/80 + blur) com navegação em pílula e sacola pílula grafite com contador.
-- Movimento só em CSS: cartão que sobe, check que se desenha, contador que pulsa.
+- Cabeçalho branco translúcido (papel/80 + blur) com navegação em pílula.
+- Movimento só em CSS: cartão que sobe, fotos em dissolve.
 
 ## Colors
 
 Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 
 ### Primary
-- **Grafite** (tinta): texto, botão principal, pílula ativa, sacola, palcos escuros (hero, sob medida, rodapé), foco. Hover do botão em **Grafite Aceso** (tinta-hover).
+- **Grafite** (tinta): texto, botão principal, pílula ativa, palcos escuros (hero, rodapé), foco. Hover do botão em **Grafite Aceso** (tinta-hover).
 
 ### Secondary
-- **Dourado da Marca** (dourado): logo, pontos da faixa de garantias, contador da sacola com itens, números dos passos do sob medida, cursor de texto.
-- **Champanhe** (dourado-claro): fundo de ícones de garantia, avisos de confirmação ("adicionado"), seleção de texto, hover do botão claro.
+- **Dourado da Marca** (dourado): logo, pontos da faixa de garantias, cursor de texto.
+- **Champanhe** (dourado-claro): fundo de ícones de garantia, seleção de texto, hover do botão claro.
 
 ### Neutral
 - **Névoa Clara** (papel): chão da página, fundo dos campos e da caixa de total. **Branco** (branco): cartões, painéis, chips.
 - **Névoa** (nevoa): faixa de garantias, fundo das molduras, hover de pílula e contorno. **Cinza** (cinza): barra de rolagem.
 - **Grafite Suave** (tinta-suave): texto secundário, dicas, placeholders. **Contorno** (linha): contorno interno de chip em repouso.
-- **Erro / Fundo de Erro**: validação por campo e status recusado.
 
 **The Dourado de Detalhe Rule.** Dourado é ponto, preenchimento de selo ou fundo de ícone, sempre com texto grafite por cima; nunca cor de texto, de link ou de botão principal.
 
@@ -152,7 +151,7 @@ Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 
 ### Hierarchy
 - **Display** (750, 2.75rem → 4.25rem, 0.98): título do hero, branco sobre foto.
-- **Headline** (750, 2.25rem → 3.25rem, 1.02): títulos de seção da vitrine e faixa sob medida.
+- **Headline** (750, 2.25rem → 3.25rem, 1.02): títulos de seção da vitrine.
 - **Title** (750, 1.75rem → 2.125rem, 1.05): título de painel ("Destaques"), nome de coleção, total. Categoria: 1.5rem → 1.875rem.
 - **Body** (400, 1rem, 1.6): texto corrido, `max-w-prose`; nome de peça no cartão 0.9375rem → 1rem, 600.
 - **Label** (600, 0.875rem, 1.25): rótulo de campo, pílulas, termos de ficha. Botões 0.9375rem, 650. Selos 0.6875rem → 0.75rem, 600.
@@ -161,7 +160,7 @@ Neutros quentes quase brancos, grafite profundo e um dourado discreto.
 
 ## Layout
 
-Contêiner de 80rem, margem 16px → 24px. Seções da vitrine com 64px → 96px de topo; categorias separadas por 56px → 80px. Grade de cartões com respiro de 12px → 20px; 2 colunas no celular, 3 a partir de `lg`. Hero em duas colunas no desktop (1.35fr | 1fr): cartão de ambiente + painel "Destaques" com trilho rolável (scroll-snap, sem barra, setas redondas). Telas de operação: formulário em painel + resumo em painel ao lado.
+Contêiner de 80rem, margem 16px → 24px. Seções da vitrine com 64px → 96px de topo; categorias separadas por 56px → 80px. Grade de cartões com respiro de 12px → 20px; 2 colunas no celular, 3 a partir de `lg`. Hero em duas colunas no desktop (1.35fr | 1fr): cartão de ambiente + painel "Destaques" com trilho rolável (scroll-snap, sem barra, setas redondas).
 
 **The Espaço e Superfície Rule.** Separação é feita por espaço, mudança de superfície (papel ↔ branco ↔ grafite) e sombra; nunca por linhas divisórias, bordas ou `divide-*`.
 
@@ -196,11 +195,6 @@ Tudo arredondado e sem contorno. Raio 28px em cartões e painéis, 20px em moldu
 - **Cartão de peça** (`ProductTile`): moldura quadrada de 20px dentro de cartão de 28px com 8–10px de respiro; nome, "a partir de", preço e bolinhas de cor embaixo.
 - **Coleção**: foto cheia com véu grafite de baixo para cima, nome e seta redonda branca.
 
-### Inputs / Fields
-- **Estilo** (`Campo`): fundo papel, sem borda, raio 14px; hover névoa.
-- **Foco**: fundo branco + contorno interno grafite de 2px.
-- **Erro**: fundo de erro + contorno de 1.5px em erro, mensagem abaixo via `aria-describedby`.
-
 ### Navigation
 - Cabeçalho sticky translúcido; links em pílula dentro de uma cápsula branca; ativa em grafite. Chips de categoria brancos em trilho rolável logo abaixo. Rodapé grafite com topo arredondado (32px) e links com sublinhado que corre (`.link-linha`).
 
@@ -208,7 +202,7 @@ Tudo arredondado e sem contorno. Raio 28px em cartões e painéis, 20px em moldu
 Fotos empilhadas com dissolve de 900ms (a nova cobre a anterior, nunca passa pelo branco); no cartão, só com mouse, após 250ms e a cada 2,2s. A foto cresce 4% em 900ms no hover. Fotos de fornecedor com etiqueta impressa recebem `recorte`: aproximação de 1.3× pelo canto oposto para tirar o texto do quadro. O hero usa uma foto fixa de ambiente sem texto (`CENA_HERO`), com véu grafite.
 
 ### Movimento
-Só CSS, curva `--ease-galeria`. Entradas (`.surgir`), check que se desenha (500ms), pulso do contador da sacola (600ms) e rolagem suave ficam dentro de `prefers-reduced-motion: no-preference`; o dissolve também desliga em reduced-motion.
+Só CSS, curva `--ease-galeria`. Entradas (`.surgir`) e rolagem suave ficam dentro de `prefers-reduced-motion: no-preference`; o dissolve também desliga em reduced-motion.
 
 ## Do's and Don'ts
 
@@ -218,7 +212,6 @@ Só CSS, curva `--ease-galeria`. Entradas (`.surgir`), check que se desenha (500
 - **Do** escrever títulos em dois tons (`.titulo` + `.italico`) nas seções da vitrine.
 - **Do** manter preço ("a partir de") e prazo visíveis em todo cartão de peça.
 - **Do** aplicar `recorte` a toda foto de fornecedor que traga etiqueta de texto.
-- **Do** confirmar "adicionado" com o check que se desenha e o pulso do contador.
 
 ### Don't:
 - **Don't** usar linhas divisórias, bordas de 1px ou cantos retos.
